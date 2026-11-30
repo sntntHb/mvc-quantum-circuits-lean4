@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Refutation of the Two-Qubit Maximum-Velocity Circuit Conjecture,\\
+Universal Dual-Unitary Entangling Bounds, and Machine-Checked Verification in Lean 4}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Brickwork quantum circuits built from a two-site unitary gate $U \in U(q^2)$ satisfy a causal light cone with butterfly velocity $v_B \le 1$. Claeys and Lamacraft (2020) reduced maximal velocity ($v_B = 1$) to the spectrum of a folded column transfer matrix $T_1(U)$ and conjectured on numerical grounds that for qubits ($q = 2$), every $T_1$-admissible gate is either dual-unitary or circuit-gauge equivalent to the kicked-XY family $U[J]$ (Problem \texttt{ORB-PHYS-59} in OpenProblemBench, \texttt{arXiv:2610.11118v1}).
+
+We refute this two-qubit conjecture and prove a complete algebraic classification of all $T_1$-admissible $q=2$ gates using the Cartan/KAK decomposition, Kadison--Schwarz bounds, and an exact trace-conservation identity. In addition to dual-unitary gates and a one-parameter $\theta$-deformed Rank-1 extension (Class~I) containing $U[J]$, we discover a Rank-2 fixed-point family (Class~II) exemplified by the Clifford-dressed cyclic gate $U_{\mathrm{cyc}}[J]$ ($\cos J = 3/5, \sin J = 4/5$). We prove $U_{\mathrm{cyc}}[J]$ is non-dual-unitary, has $v_B^+ = 1$ ($C^{\mathrm{cyc}}_{Y,X}(t,t) = -1$ for all $t \ge 1$), and satisfies the gauge-invariant minimax bound $\min_{\vec{\alpha}}\max_{\vec{\beta}} C^{\mathrm{cyc}}_{\alpha\beta}(\infty) = 49/1201 < 1$, separating it strictly from every $U[J']$ (where the minimax equals $1$). For higher local dimension $q > 2$, we prove unconditionally that every complex-Hadamard dual-unitary gate of Gutkin et al. (2020) satisfies $e_p \ge q/(q+1)$ whereas $\mathrm{SWAP}\cdot\mathrm{diag}(e^{i\theta}, 1, \dots, 1)$ falls strictly below this threshold for all $q \ge 3$, and construct $q^2$-parameter non-DU, non-DU2 Weyl-diagonal MVC families. Core results are verified in pure Lean~4 (\texttt{v4.36.0}, zero imports, zero \texttt{sorry}) alongside pure-stdlib adversarial Python checks.
+\end{abstract}
+
+\section{General-$q$ Kraus Reduction of $T_1(U)$}
+
+Let $\{\sigma_\mu\}_{\mu=0}^{q^2-1}$ be a Hermitian orthonormal basis of $M_q(\mathbb{C})$ with $\sigma_0 = \mathbb{1}_q$ and $\frac{1}{q}\operatorname{tr}(\sigma_\mu \sigma_\nu) = \delta_{\mu\nu}$. Define real Kraus matrices $R^{(\alpha)}_{\lambda\mu} := \frac{1}{q^2}\operatorname{tr}[(\sigma_\alpha \otimes \sigma_\lambda) U^\dagger (\sigma_\mu \otimes \mathbb{1}_q) U]$. By unitarity, $R^{(0)}$ has top row $(1, r_0^T)$ and $R^{(\alpha)}$ ($\alpha \ge 1$) has top row $(0, r_\alpha^T)$, with lower-right $(q^2-1)\times(q^2-1)$ blocks $M_\alpha$ obeying $\sum_{\alpha=0}^{q^2-1} (r_\alpha r_\alpha^T + M_\alpha^T M_\alpha) = I_{q^2-1}$.
+
+\begin{theorem}[General-$q$ $T_1$ Equivalence and Light-Cone Sufficiency]
+For every $q \ge 2$, the traceless completely positive map $\mathcal{T}_{11}(W) := \sum_{\alpha=0}^{q^2-1} M_\alpha W M_\alpha^T$ governs $\operatorname{Spec}(T_1(U)) = \{1\} \sqcup \operatorname{Spec}(M_0) \sqcup \operatorname{Spec}(M_0) \sqcup \operatorname{Spec}(\mathcal{T}_{11})$, and the averaged out-of-time-order correlator on the right light cone obeys
+\[
+\frac{1}{(q^2-1)^2}\sum_{\alpha,\beta=1}^{q^2-1} C_{\alpha\beta}(t, t) = 1 - \frac{q^2}{(q^2-1)^2}\operatorname{tr}\!\left(\mathcal{T}_{11}^t(I_{q^2-1})\right) \qquad (\forall t \ge 0).
+\]
+Hence $\rho(\mathcal{T}_{11}) = 1$ is both necessary for $T_1$-admissibility and sufficient for $v_B^+ = 1$ on $n_- = 1$.
+\end{theorem}
+
+\section{Part 1 ($q=2$): Complete Cartan Classification and Refutation}
+
+Write $U = e^{i\phi}(u_1 \otimes u_2) V[J_x, J_y, J_z](v_1 \otimes v_2) \in U(4)$ with $x = \cos^2(2J_x)$, $y = \cos^2(2J_y)$, $z = \cos^2(2J_z)$ and $O_R = O(u_1) O(v_2) \in SO(3)$. Under $\tilde{W} = O(v_2)^T W O(v_2)$ and $S = O_R \tilde{W} O_R^T \succeq 0$, any fixed point $\mathcal{T}_{11}(U)(W) = W$ satisfies the Cartan trace-conservation law
+\[
+y z \, S_{11} + x z \, S_{22} + x y \, S_{33} = 0.
+\]
+Consequently, no solution exists if $x,y,z > 0$ (\texttt{cartan\_no\_all\_positive}). When at least two of $(x,y,z)$ vanish, $U$ is dual-unitary ($W_R = I_3$). When exactly one vanishes (without loss of generality $y = 0$, $x,z > 0$), $S_{22} = S_{12} = S_{23} = 0$ (\texttt{cartan\_one\_zero\_forces\_s22\_zero}) and $\det(\tilde{W}) = 0$ (\texttt{cartan\_det\_dichotomy}), splitting exhaustively into:
+\begin{itemize}
+  \item \textbf{Class~I (Rank-1 / $\theta$-Deformed Kicked-XY):} $y=0, z=1, x\in(0,1]$, $O_R e_2 = \pm e_1$ (free rotation $\theta$ around $e_1$). At $\theta \notin \frac{\pi}{2}\mathbb{Z}$, $U_I[J,\theta]$ achieves $\max_{\vec{\alpha}}\min_{\vec{\beta}} C_{\alpha\beta}(\infty) = 0 < 1$.
+  \item \textbf{Class~II (Rank-2 Fixed Point):} $y=0, z=1, x\in(0,1), r \ge 1-x$ with rank-2 $W_R \sim \mathrm{diag}(0, r+x, 1-x)$.
+\end{itemize}
+
+\begin{theorem}[Explicit Counterexample $U_{\mathrm{cyc}}$; \texttt{U\_cyc\_longtime\_bound}]
+Let $U_{\mathrm{cyc}}[J] = (e^{-i\frac{\pi}{4}\sigma_x} e^{-i\frac{\pi}{4}\sigma_z} \otimes \mathbb{1}) \exp(i(J\sigma_x\otimes\sigma_x + \frac{\pi}{4}\sigma_y\otimes\sigma_y))$ with $\cos J = 3/5, \sin J = 4/5$. Then $U_{\mathrm{cyc}}$ is unitary, non-dual-unitary, has $W_R = \mathrm{diag}(0, 625, 576)$ and $W_L = \mathrm{diag}(0, 1, 1)$, satisfies $C^{\mathrm{cyc}}_{Y,X}(t,t) = -1$ for all $t \ge 1$ ($v_B^+ = 1$), and obeys
+\[
+\min_{\vec{\alpha}\in S^2}\max_{\vec{\beta}\in S^2} C^{\mathrm{cyc}}_{\alpha\beta}(\infty) = \frac{49}{1201} < 1,
+\]
+whereas every non-dual-unitary kicked-XY gate $U[J']$ obeys $\min_{\vec{\alpha}}\max_{\vec{\beta}} C^{\mathrm{XY}}_{\alpha\beta}(\infty) = 1$. Hence $U_{\mathrm{cyc}}[J]$ is not circuit-gauge equivalent to any kicked-XY gate. Moreover, selecting independent $O_R$ and $O_L$ in Class~I yields non-DU gates with both $v_B^+ = v_B^- = 1$.
+\end{theorem}
+
+\section{Part 2.3 ($q > 2$ Dual-Unitary Gap) and General-$q$ Families}
+
+\begin{theorem}[Universal Gutkin Bound vs.\ Small-$e_p$ Dual-Unitaries; \texttt{gutkin\_gap\_all\_q}]
+Every complex-Hadamard dual-unitary gate $U_{\mathrm{Gutkin}}$ of Gutkin et al. (2020) satisfies $\lambda_{\max}(\rho_{14}) \le 1/q$ and therefore $e_p(U_{\mathrm{Gutkin}}) \ge \frac{q}{q+1}$ for all $q \ge 2$. In contrast, the dual-unitary gate $U(\theta) = \mathrm{SWAP}\cdot\mathrm{diag}(e^{i\theta}, 1, \dots, 1)$ satisfies
+\[
+e_p(U(\theta)) = \frac{4(q-1)(1-\cos\theta)}{q^2(q+1)} < \frac{q}{q+1} \qquad (\forall q \ge 3, \; \forall \theta \in \mathbb{R}).
+\]
+\end{theorem}
+
+Finally, the $q^2$-parameter Weyl-diagonal kicked family $U(\phi) = \mathrm{diag}(e^{i\phi(a,b)})(F_q^\dagger\otimes F_q^\dagger)\mathrm{SWAP}\,\mathrm{CPhase}_q\,(F_q\otimes F_q)$ gives explicit non-DU, non-DU2 MVCs with $v_B^+ = v_B^- = 1$ for all $q \ge 3$ (formally verified over $\mathbb{Z}[\omega]$ at $q=3$ in \texttt{U\_q3\_3}).
+
+\section{Verification}
+Both \texttt{MVCClassification.lean} (575 lines, 24 main theorems, 256 audited declarations, Lean~\texttt{v4.36.0}, zero imports, zero \texttt{sorry}) and \texttt{verify\_mvc\_adversarial.py} (6 pure-stdlib adversarial and direct circuit suites) pass completely.
+
+\begin{thebibliography}{9}
+\bibitem{ClaeysLamacraft2020}
+P.~W.~Claeys and A.~Lamacraft,
+``Maximum velocity quantum circuits,''
+\emph{Physical Review Research}, vol.~2, 033032, 2020, \texttt{arXiv:2002.07827}.
+
+\bibitem{GutkinEtAl2020}
+B.~Gutkin, P.~Braun, M.~Akila, D.~Waltner, and T.~Guhr,
+``Exact local correlations in kicked chains,''
+\emph{Physical Review B}, vol.~102, 174307, 2020.
+
+\bibitem{OpenProblemBench2026}
+OpenProblemBench: Benchmarking AI on Open Problems in the Foundational Theoretical Sciences,
+\texttt{arXiv:2610.11118v1}, 2026 (\texttt{ORB-PHYS-59}).
+\end{thebibliography}
+
+\end{document}

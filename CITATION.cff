@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or adversarial verification suite, please cite it using these metadata."
+title: "Refutation of the Two-Qubit Maximum-Velocity Circuit Conjecture and Universal Entangling-Power Bounds for Dual-Unitaries in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/sntntHb/mvc-quantum-circuits-lean4"
+license: "MIT"
+keywords:
+  - "maximum-velocity circuits"
+  - "dual-unitary circuits"
+  - "quantum chaos"
+  - "Lean 4"

@@ -1,0 +1,34 @@
+{
+  "title": "Refutation of the Two-Qubit Maximum-Velocity Circuit Conjecture and Universal Entangling-Power Bounds for Dual-Unitaries in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Resolves Part 1 (q = 2) and Part 2.3 (q > 2 dual-unitaries) of ORB-PHYS-59 in OpenProblemBench (arXiv:2610.11118v1, originating from Claeys and Lamacraft, Phys. Rev. Research 2020, arXiv:2002.07827). Proves via exact Cartan/KAK reduction of the folded column transfer matrix T_1 that every T_1-admissible two-qubit gate belongs to Dual-Unitary, Class I (theta-deformed Kicked-XY), or Class II (rank-2 fixed point), exhibiting explicit counterexamples (Clifford-dressed cyclic U_cyc[J] with min_alpha max_beta C_inf = 49/1201 < 1 and theta-deformed U_I) outside every Kicked-XY U[J'] gauge orbit (where min_alpha max_beta C_inf = 1). Establishes unconditionally for all q >= 3 that Gutkin et al. (2020) complex-Hadamard dual-unitary gates obey e_p >= q/(q+1), while SWAP * diag(e^{i theta}, 1, ..., 1) violates this bound, and constructs q^2-parameter non-DU, non-DU2 Weyl-diagonal MVC families for all q >= 3. Verified in pure Lean 4.36.0 core (MVCClassification.lean, zero external imports, zero sorry, 256 declarations audited to standard axioms only) and pure-stdlib Python adversarial checks.",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "quantum circuits",
+    "maximum-velocity circuits",
+    "dual-unitary circuits",
+    "OTOC",
+    "butterfly velocity",
+    "Cartan decomposition",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2610.11118v1",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2002.07827",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}
