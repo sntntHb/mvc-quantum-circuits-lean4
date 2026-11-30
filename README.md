@@ -1,5 +1,10 @@
 # Maximum-Velocity Quantum Circuits: Refutation of the Two-Qubit Conjecture & Dual-Unitary Bounds (`ORB-PHYS-59` / `ARXC-30110`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24696678.svg)](https://doi.org/10.5281/zenodo.24696678)
+
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24696678](https://doi.org/10.5281/zenodo.24696678) ([Record 24696678](https://zenodo.org/records/24696678))
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24696677](https://doi.org/10.5281/zenodo.24696677)
+
 A **pure Lean 4 (`v4.36.0`) core formalization and adversarial verification suite** resolving **Part 1 ($`q = 2`$)** and **Part 2.3 ($`q > 2`$ dual-unitaries)** of **ORB-PHYS-59** (*Complete classification of maximum-velocity quantum circuits*, Claeys & Lamacraft, *Phys. Rev. Research* 2, 033032, 2020, `arXiv:2002.07827`), indexed inside **OpenProblemBench** (`ARXC-30110`, `arXiv:2610.11118v1`).
 
 ---
