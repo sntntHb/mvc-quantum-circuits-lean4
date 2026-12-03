@@ -1,5 +1,7 @@
 # Maximum-Velocity Quantum Circuits: Refutation of the Two-Qubit Conjecture & Dual-Unitary Bounds (`ORB-PHYS-59` / `ARXC-30110`)
 
+[![Verify Lean 4](https://github.com/sntntHb/mvc-quantum-circuits-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/mvc-quantum-circuits-lean4/actions/workflows/verify.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24696678.svg)](https://doi.org/10.5281/zenodo.24696678)
 
 - **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24696678](https://doi.org/10.5281/zenodo.24696678) ([Record 24696678](https://zenodo.org/records/24696678))
